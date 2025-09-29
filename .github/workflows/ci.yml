@@ -14,7 +14,9 @@ jobs:
   web:
     name: Web (Next.js)
     runs-on: ubuntu-latest
-    if: ${{ hashFiles('web/package.json') != '' }}
+    defaults:
+      run:
+        working-directory: web
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -31,19 +33,15 @@ jobs:
           version: ${{ env.PNPM_VERSION }}
 
       - name: Install deps
-        working-directory: web
         run: pnpm install --frozen-lockfile=false
 
       - name: Lint
-        working-directory: web
         run: pnpm run lint || true
 
       - name: Build
-        working-directory: web
         run: pnpm run build
 
       - name: Test (coverage if present)
-        working-directory: web
         run: |
           if pnpm run -s test -- --coverage; then
             echo "Tests ran with coverage"
