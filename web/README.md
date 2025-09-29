@@ -24,3 +24,7 @@ Acesse `http://localhost:3000`.
 - `/` lista `id` e `name` de produtos.
 - `/products/[id]` mostra detalhes (`data`) renderizados de forma legível.
 - Sem erros de CORS em dev (plugin habilita GET permissivo para seu namespace).
+
+## UX
+- Skeletons: `app/loading.tsx` e `app/products/[id]/loading.tsx` melhoram percepção de performance.
+- Tratamento de erros: `app/error.tsx` e `app/products/[id]/error.tsx` exibem mensagens claras.

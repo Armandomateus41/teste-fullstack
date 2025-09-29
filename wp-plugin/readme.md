@@ -27,7 +27,7 @@ Plugin WordPress para cachear produtos vindos de API externa (`https://restful-a
 ## Segurança
 - Acesso admin com `manage_options`.
 - Nonce na ação de limpar cache.
-- CORS permissivo apenas para GET dos endpoints do plugin.
+- CORS: GET permissivo no namespace do plugin com `Access-Control-Allow-Methods: GET, OPTIONS` e `Access-Control-Allow-Headers: Content-Type, Authorization`.
 
 ## Desenvolvimento
 - Padrões: PSR-12/WPCS.
