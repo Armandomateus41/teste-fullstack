@@ -55,7 +55,7 @@ if (is_admin()) {
     });
 }
 
-// Minimal permissive CORS for this plugin's GET endpoints only
+// Minimal permissive CORS for this plugin's GET endpoints only (add headers)
 add_filter('rest_pre_serve_request', static function ($served, $result, $request, $server) {
     // Only apply to our namespace and GET requests
     if ($request instanceof WP_REST_Request) {
@@ -65,6 +65,8 @@ add_filter('rest_pre_serve_request', static function ($served, $result, $request
             // Allow all origins for GET only; front-end should handle CORS appropriately
             header('Access-Control-Allow-Origin: *');
             header('Vary: Origin');
+            header('Access-Control-Allow-Methods: GET, OPTIONS');
+            header('Access-Control-Allow-Headers: Content-Type, Authorization');
         }
     }
     return $served;
