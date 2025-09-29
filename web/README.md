@@ -16,6 +16,14 @@ pnpm dev
 ```
 Acesse `http://localhost:3000`.
 
+## Deploy (Vercel)
+- Root Directory: `web`
+- Build: `pnpm build` (ou `npm run build`)
+- Install: `pnpm i` (ou `npm i`)
+- Env:
+  - `NEXT_PUBLIC_WP_BASE_URL=https://seu-wp.exemplo.com`
+- Opcional: `vercel.json` na raiz do repo com roteamento para `web/` (já incluso via PR `chore/vercel-monorepo`).
+
 ## Estratégias de renderização
 - Home (`/`): ISR com `revalidate: 600` para equilibrar frescor e performance, pois a lista tolera leve defasagem dentro do TTL do cache no WP.
 - Detalhe (`/products/[id]`): SSR (`dynamic = 'force-dynamic'`) para refletir o estado do cache do WordPress em tempo real e retornar 404 imediatamente quando não existir.
